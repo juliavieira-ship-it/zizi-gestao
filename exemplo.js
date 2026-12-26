@@ -1,0 +1,24 @@
+// Dados inventados para conhecer o sistema. Nunca são gravados.
+function exemplo(){
+  const h=hoje(),ym=h.slice(0,7),S={clientes:{},posts:{},tarefas:{},lancamentos:{},trafego:{},indicadores:{},conexoes:{},config:{}};
+  const ini=maisMes(ym,-5)+'-01';
+  const venc=n=>+mais(h,n).slice(8);
+  [['c1','Clínica Sorriso','Social media e tráfego',1800,venc(-2),OBJ[0],1500,600,0,'cpconversa',12],['c2','Padaria Central','Social media',950,venc(4),OBJ[3],600,0,300,'cpm',14],
+  ['c3','Studio Bella','Tráfego pago',2000,10,OBJ[1],1800,900,0,'cpl',18],['c4','Loja Aurora','Tráfego e e-commerce',2600,5,OBJ[2],3500,2000,1200,'roas',4],
+  ['c5','Imóveis Horizonte','Social media e tráfego',2200,15,OBJ[1],1600,1400,0,'cpl',35],['c6','Academia Pulso','Social media',1200,20,OBJ[0],900,0,500,'cpconversa',9]
+  ].forEach(([id,nome,servico,mensalidade,dia,objetivo,verbaMeta,verbaGoogle,verbaTiktok,metaInd,metaValor])=>{S.clientes[id]={nome,servico,mensalidade,dia,objetivo,verbaMeta,verbaGoogle,verbaTiktok,metaInd,metaValor,inicio:ini,contato:'',notas:''}});
+  for(const id in S.clientes)for(let k=-5;k<=0;k++){const m=maisMes(ym,k),v=diaNoMes(m,S.clientes[id].dia);if(v<h&&!(id==='c1'&&v>=mais(h,-2)))S.lancamentos[`mens_${id}_${m}`]={tipo:'Entrada',descricao:'Mensalidade',categoria:'Mensalidade',clienteId:id,valor:S.clientes[id].mensalidade,data:v,pago:true,pagoEm:v,mens:m}}
+  for(let k=-5;k<=0;k++){const m=maisMes(ym,k);[['Ferramentas de design e agendamento',289,'Ferramentas',8],['Editor de vídeo',1400,'Freelancers',22],['Imposto do mês',620,'Impostos',28]].forEach(([descricao,valor,categoria,d],i)=>{const v=diaNoMes(m,d);S.lancamentos[`s${k+5}${i}`]={tipo:'Saída',descricao,valor:valor+(k+5)*17*i,categoria,data:v,pago:v<h,pagoEm:v<h?v:'',clienteId:''}})}
+  [['Mitos sobre clareamento','c1',0,'10:00','Instagram','Carrossel',2],['Bastidores do pão na chapa','c2',0,'17:30','TikTok','Reels ou vídeo',1],['Antes e depois: corte médio','c3',1,'12:00','Instagram','Feed',2],['Troca de presentes sem complicação','c4',2,'09:00','Instagram','Stories',1],['Tour pelo apartamento de 2 quartos','c5',3,'18:00','Instagram','Reels ou vídeo',0],['Treino de 15 minutos','c6',4,'07:00','TikTok','Reels ou vídeo',1],['Post de Ano Novo','c2',6,'10:00','Instagram','Feed',0],['Planejamento de cuidados para o ano','c1',9,'10:00','Instagram','Carrossel',0],['Promoção de verão','c4',-3,'09:00','Instagram','Feed',3],['Horário especial','c6',-5,'08:00','Facebook','Feed',3],['Dica de documentação','c5',-7,'18:00','LinkedIn','Carrossel',3],['Cardápio da semana','c2',-9,'11:00','Instagram','Stories',3]
+  ].forEach(([titulo,clienteId,n,hora,rede,formato,s],i)=>S.posts['p'+i]={titulo,clienteId,data:mais(h,n),hora,rede,formato,status:ST_POST[s],legenda:'',link:''});
+  [['Trocar criativo da campanha de implantes','c1',0,0,'Alta'],['Gravar vídeo da fornada','c2',-1,1,'Alta'],['Relatório mensal','c4',2,0,'Normal'],['Revisar legenda do carrossel','c1',0,2,'Normal'],['Criar público semelhante','c3',4,0,'Normal'],['Fotos dos novos imóveis','c5',3,1,'Normal'],['Enviar pauta de janeiro','c6',-2,3,'Normal'],['Ajustar verba do Google','c5',5,0,'Normal']
+  ].forEach(([titulo,clienteId,n,e,prioridade],i)=>S.tarefas['t'+i]={titulo,clienteId,prazo:mais(h,n),etapa:ETAPAS[e],prioridade,notas:''});
+  let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+  const camp=[['c1','Meta Ads','Mensagens | Implantes',46,'conversas',11.5],['c1','Google Ads','Pesquisa | Dentista perto',19,'conversas',15],['c2','Meta Ads','Alcance | Bairro',18,'seguidores',2.2],['c2','TikTok Ads','Vídeos | Fornada',9,'seguidores',1.5],['c3','Meta Ads','Leads | Avaliação gratuita',57,'leads',14],['c3','Google Ads','Pesquisa | Salão',28,'leads',19],['c4','Meta Ads','Vendas | Catálogo',108,'compras',31],['c4','Google Ads','Shopping | Geral',62,'compras',27],['c4','TikTok Ads','Vendas | Vídeos',37,'compras',46],['c5','Meta Ads','Leads | 2 quartos',50,'leads',29],['c5','Google Ads','Pesquisa | Imóveis',44,'leads',38],['c6','Meta Ads','Mensagens | Aula grátis',29,'conversas',7.4],['c6','TikTok Ads','Mensagens | Treinos',15,'conversas',10]];
+  for(let n=-60;n<=0;n++){const d=mais(h,n);for(const[c,p,nome,g,res,cr]of camp){
+    const piora=c==='c1'&&n>-8?1.35:1,gasto=+(g*(.75+rnd()*.5)).toFixed(2),imp=Math.round(gasto/(9+rnd()*7)*1000),k=idTraf(c,p,d.slice(0,7));
+    const l={c:nome,d,gasto,impressoes:imp,alcance:Math.round(imp*.72),cliques:Math.round(imp*(.009+rnd()*.012)),conversas:0,leads:0,compras:0,receita:0,seguidores:Math.round(rnd()*4)};
+    l[res]=Math.max(0,Math.round(gasto/(cr*piora)*(.7+rnd()*.6)));if(res==='compras')l.receita=+(l.compras*(118+rnd()*55)).toFixed(2);
+    (S.trafego[k]??={clienteId:c,plataforma:p,mes:d.slice(0,7),linhas:[]}).linhas.push(l)}}
+  return S}
+const idTraf=(c,p,m)=>`${c}_${p.split(' ')[0].toLowerCase()}_${m}`;
