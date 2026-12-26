@@ -1,0 +1,6 @@
+# As funções conferem a sessão por conta própria (veja logada() em cada uma).
+[functions.organizar]
+verify_jwt = false
+
+[functions.planilha]
+verify_jwt = false

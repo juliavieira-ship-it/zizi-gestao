@@ -119,4 +119,5 @@ table{font-size:14px}}
 @media(max-width:1100px){.g3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.n-conexoes{display:none!important}#run .falar{display:none}main{padding-bottom:110px}.micn{display:flex;flex:1.1;align-items:center;justify-content:center;background:var(--oc);color:#4B1721;border:0;margin-top:-12px}.micn svg{width:28px;height:28px;margin:0}#toast{bottom:90px}.ls li:has(.tag+.bt),.ls li:has(.bt+.bt){flex-wrap:wrap}.ls li:has(.tag+.bt) .tx,.ls li:has(.bt+.bt) .tx{flex:1 1 100%}}
 @media(max-width:760px){.hero .res .num{font-size:24px}}
+.entrar{position:fixed;inset:0;z-index:30;background:var(--vi);color:var(--cr);display:grid;place-items:center;padding:24px;overflow:auto}.entrar form{width:min(380px,100%);display:grid;gap:16px}.entrar svg{width:64px;height:90px;fill:var(--oc)}.entrar h1{color:var(--oc)}.entrar label{display:grid;gap:6px;font-weight:600}.entrar input{color:#3F1119;background:#FFF8EF}
 @media(min-width:1101px){.cxl{grid-column:span 2}}
